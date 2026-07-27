@@ -3,7 +3,7 @@ from decimal import Decimal
 from pathlib import Path
 
 ALLOWED_PHOTO_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
-ALLOWED_PUBLICATION_PORTALS = {"olx", "vinted", "allegro_lokalnie"}
+ALLOWED_PUBLICATION_PORTALS = {"olx", "vinted"}  # docelowo jeszcze "allegro_lokalnie"
 ALLOWED_PUBLICATION_STATUSES = {"draft", "published", "deleted", "failed"}
 # TODO: zmiana na biblioteke pillow
 

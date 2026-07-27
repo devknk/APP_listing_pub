@@ -95,6 +95,7 @@ def test_prepare_publication_dry_run(tmp_path) -> None:
     assert dry_run.price == Decimal("10.90")
     assert dry_run.photo_count == 1
     assert "Kliknij publikuj" in dry_run.steps
+    assert "Otworz portal OLX" in dry_run.steps
 
 
 def test_create_publication_rejects_unknown_portal(tmp_path) -> None:
