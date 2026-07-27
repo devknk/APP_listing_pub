@@ -2,6 +2,7 @@ import argparse
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
+from .automation.browser import open_page
 from .database import init_db
 from .models import ALLOWED_PUBLICATION_PORTALS, ALLOWED_PUBLICATION_STATUSES
 from .services import (
@@ -17,6 +18,11 @@ from .services import (
     update_publication_status,
     update_product_details,
 )
+
+PORTAL_URLS = {
+    "olx": "https://www.olx.pl",
+    "vinted": "https://www.vinted.pl",
+}
 
 
 def parse_price(value: str) -> Decimal:
@@ -86,8 +92,17 @@ def build_parser() -> argparse.ArgumentParser:
     add_pub_parser = subparsers.add_parser("add-publication", help="Dodaje publikacje produktu.")
     add_pub_parser.add_argument("--product-id", required=True, type=int)
     add_pub_parser.add_argument(
-        "--portal", required=True,
+        "--portal",
+        required=True,
         choices=sorted(ALLOWED_PUBLICATION_PORTALS),
+        help="Nazwa portalu, np. olx.",
+    )
+
+    open_parser = subparsers.add_parser("open-portal", help="Otwiera portal")
+    open_parser.add_argument(
+        "--portal",
+        required=True,
+        choices=sorted(PORTAL_URLS),
         help="Nazwa portalu, np. olx.",
     )
 
@@ -169,6 +184,12 @@ def handle_list_products(args: argparse.Namespace) -> None:
             f"| {product.price} PLN | {product.category} "
             f"| {product.description} | zdjecia: {len(product.photos)}"
         )
+
+
+def handle_open_portal(args: argparse.Namespace) -> None:
+    url = PORTAL_URLS[args.portal]
+    open_page(url)
+    print(f"Otwieram portal {args.portal}: {url}. ")
 
 
 def handle_publish(args: argparse.Namespace) -> None:
@@ -283,6 +304,8 @@ def main() -> None:
         handle_show_product(args)
     elif args.command == "publish":
         handle_publish(args)
+    elif args.command == "open-portal":
+        handle_open_portal(args)
     elif args.command == "update-publication-status":
         handle_update_publication_status(args)
     elif args.command == "update-product":

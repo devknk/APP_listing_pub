@@ -1,6 +1,6 @@
 # APP Listing Publisher
 
-Wersja: `0.1.8`
+Wersja: `0.1.9`
 
 APP Listing Publisher to prototyp aplikacji do zarzadzania produktami przygotowywanymi do publikacji na portalach ogloszeniowych. Aktualna wersja obsluguje lokalny katalog produktow, zdjecia, migracje bazy danych oraz rejestrowanie publikacji ogloszen dla wybranych portali.
 
@@ -86,6 +86,7 @@ Najwazniejsze moduly:
 
 - Python 3.11 lub nowszy
 - SQLite dostepny w systemie
+- Playwright
 
 Do uruchamiania aplikacji nie sa wymagane zewnetrzne biblioteki.
 Do uruchamiania testow wymagany jest `pytest` z `requirements-dev.txt`.
@@ -203,6 +204,12 @@ Usuniecie produktu:
 
 ```bash
 python3 -m listing_pub delete-product --id 1
+```
+
+Otworzenie portalu:
+
+```bash
+python3 -m listing_pub open-portal --portal olx
 ```
 
 ## Testy
