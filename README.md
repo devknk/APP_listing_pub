@@ -1,6 +1,6 @@
 # APP Listing Publisher
 
-Wersja: `0.1.7`
+Wersja: `0.1.8`
 
 APP Listing Publisher to prototyp aplikacji do zarzadzania produktami przygotowywanymi do publikacji na portalach ogloszeniowych. Aktualna wersja obsluguje lokalny katalog produktow, zdjecia, migracje bazy danych oraz rejestrowanie publikacji ogloszen dla wybranych portali.
 
@@ -21,7 +21,7 @@ Aktualnie aplikacja umozliwia:
 - wyswietlenie szczegolow pojedynczej publikacji,
 - aktualizacje statusu publikacji,
 - oznaczenie publikacji jako usunietej,
-- tryb dry run dla publikacji,
+- tryb dry run dla publikacji oparty o adaptery portali,
 - walidacje dozwolonych portali i statusow publikacji.
 
 Produkt zawiera obecnie:
@@ -57,6 +57,7 @@ APP_listing_pub/
 │   ├── config.py
 │   ├── database.py
 │   ├── models.py
+│   ├── portals/
 │   └── services.py
 ├── migrations/
 │   ├── 001_initial.sql
@@ -78,6 +79,7 @@ Najwazniejsze moduly:
 - `config.py` - sciezki i konfiguracja lokalna,
 - `__main__.py` - punkt startowy pakietu,
 - `migrations/` - wersjonowane zmiany struktury bazy danych,
+- `portals/` - adaptery portali ogloszeniowych,
 - `tests/` - testy automatyczne.
 
 ## Wymagania
@@ -149,7 +151,7 @@ Dozwolone portale:
 
 - `olx`,
 - `vinted`,
-- `allegro_lokalnie`.
+- `allegro_lokalnie` (w planach).
 
 Lista publikacji:
 
@@ -183,6 +185,13 @@ python3 -m listing_pub publish --publication-id 1 --dry-run
 ```
 
 Tryb dry run przygotowuje plan publikacji i wyswietla kroki, ktore zostalyby wykonane na portalu. Nie loguje sie do portalu, nie uruchamia automatyzacji przegladarki i nie publikuje ogloszenia.
+
+Aktualnie dry run ma adaptery dla:
+
+- `olx`,
+- `vinted`.
+
+Portal `allegro_lokalnie` bedzie dozwolony w danych publikacji, ale adapter dry run dla tego portalu nie jest jeszcze zaimplementowany.
 
 Oznaczenie publikacji jako usunietej:
 
@@ -263,4 +272,4 @@ sqlite3 data/products.sqlite3 "SELECT * FROM listing_publications;"
 
 ## Status
 
-Prototyp obsluguje podstawowy CRUD produktow, zapis sciezek zdjec, migracje bazy danych, zarzadzanie rekordami publikacji ogloszen, walidacje portali i statusow oraz tryb dry run w lokalnej bazie SQLite. Integracja z portalami ogloszeniowymi i automatyzacja przegladarki sa przewidziane w kolejnych etapach rozwoju.
+Prototyp obsluguje podstawowy CRUD produktow, zapis sciezek zdjec, migracje bazy danych, zarzadzanie rekordami publikacji ogloszen, walidacje portali i statusow oraz tryb dry run oparty o adaptery portali. Integracja z portalami ogloszeniowymi i automatyzacja przegladarki sa przewidziane w kolejnych etapach rozwoju.

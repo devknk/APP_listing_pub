@@ -15,6 +15,7 @@ from .database import (
     update_db_product,
 )
 from .models import ListingPublication, Product, PublicationDryRun
+from .portals.registry import get_portal_adapter
 
 
 def create_publication(
@@ -87,23 +88,16 @@ def prepare_publication_dry_run(
     if not product.photos:
         raise ValueError("Nie mozna opublikowac produktu bez zdjec.")
 
+    adapter = get_portal_adapter(publication.portal)
+    steps = adapter.prepare_publication_steps(product)
+
     publication_dry_run = PublicationDryRun(
         publication_id=publication_id,
         portal=publication.portal,
         product_title=product.title,
         price=product.price,
         photo_count=len(product.photos),
-        steps=(
-            f"Otworz portal {publication.portal}",
-            "Zaloguj uzytkownika",
-            "Przejdz do formularza dodawania ogloszenia",
-            "Wpisz tytul produktu",
-            "Wpisz opis produktu",
-            "Ustaw cene",
-            "Wybierz kategorie",
-            "Dodaj zdjecia",
-            "Kliknij publikuj",
-        ),
+        steps=steps,
     )
     return publication_dry_run
 
